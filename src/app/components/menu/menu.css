@@ -1,0 +1,8 @@
+nav>div:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 0.375rem;
+}
+
+.text-grey-300 {
+  color: #D1D5DB;
+}

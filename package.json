@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "generate-types": "node ./node_modules/hybris-occ-adapter/dist/cli.js --generate-types --config ./hybris-occ-adapter-config.json"
   },
   "private": true,
   "packageManager": "npm@11.9.0",
@@ -17,6 +18,9 @@
     "@angular/forms": "^21.2.0",
     "@angular/platform-browser": "^21.2.0",
     "@angular/router": "^21.2.0",
+    "bootstrap": "^5.3.8",
+    "bootstrap-icons": "^1.13.1",
+    "hybris-occ-adapter": "file:hybris-occ-adapter-1.0.0.tgz",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

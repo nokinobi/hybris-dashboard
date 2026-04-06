@@ -1,0 +1,18 @@
+{
+    "ootbWsDtoFile": [
+        "./resources/commercewebservicescommons-beans.xml",
+        "./resources/webservicescommons-beans.xml"
+    ],
+    "customWsDtoFile": [
+        "./resources/custom-beans.xml"
+    ],
+    "generatedModels": "./src/app/core/generated/types.ts",
+    "net": {
+        "oAuthServerUrl": "https://localhost:9002/authorizationserver/oauth/token",
+        "endpoint": {
+            "search_products": {
+                "url": "https://localhost:9002/occ/v2/apparel-uk/products/search"
+            }
+        }
+    }
+}

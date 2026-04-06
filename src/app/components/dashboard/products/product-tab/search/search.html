@@ -1,0 +1,14 @@
+<div class="d-flex gap-2">
+    <select class="form-select" [ngModel]="state.selectedSite$ | async" (ngModelChange)="state.selectSite($event)">
+        @for (site of (state.baseSites$ | async)?.baseSites; track site.uid) {
+        <option [ngValue]="site">{{ site.name }}</option>
+        }
+    </select>
+    <div class="input-group">
+        <input type="text" class="form-control" (input)="state.searchTerm = $event.target.value"
+            [ngModel]="state.searchTerm" placeholder="Search...">
+        <button class="btn btn-outline-secondary">
+            <i class="bi bi-search"></i>
+        </button>
+    </div>
+</div>

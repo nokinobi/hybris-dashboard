@@ -1,0 +1,20 @@
+<div class="tab-header bg-dark p-4">
+    <span class="fw-bold fs-5 text-light">
+        The Dashboard
+    </span>
+</div>
+<div class="p-4 pt-0 d-flex flex-column gap-3 overflow-y-auto bg-dark h-100">
+    <div class="text-md fs-6 text-secondary">
+        Main Menu
+    </div>
+    <nav class="d-flex flex-column w-100">
+        @for (item of menuItems; track $index) {
+        <div class="text-grey-300 d-flex flex-row gap-2 py-2 align-items-center w-100 rounded" [routerLink]="item.route"
+            routerLinkActive="bg-secondary" style="cursor: pointer">
+            <i class="bi bi-{{ item.icon }} fs-7"></i>
+            <span class="fs-6">{{ item.label }}</span>
+        </div>
+
+        }
+    </nav>
+</div>

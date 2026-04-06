@@ -1,4 +1,17 @@
-# App
+# SAP Commerce Hybris Dashboard
+
+> **Learning project** — built to improve skills in Angular, RxJS, and SAP Commerce OCC API integration.
+
+## Overview
+
+A dashboard application for managing SAP Commerce (Hybris) data through the OCC (Omni Commerce Connect) REST API layer.
+
+Currently implemented:
+- Product search with filtering, pagination, and debounced search term
+- Base site selection
+- Reactive state management using RxJS (`BehaviorSubject`, `combineLatest`, `switchMap`)
+- Type generation from Hybris WSDL beans via `hybris-occ-adapter`
+
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.5.
 

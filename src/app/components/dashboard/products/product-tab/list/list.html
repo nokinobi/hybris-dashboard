@@ -1,0 +1,44 @@
+<div class="d-flex flex-column h-100">
+
+    <div class="flex-grow-1 overflow-auto">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Thumbnail</th>
+                    <th scope="col">Code</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (item of products$ | async; track item.code) {
+                <tr>
+                    @let thumb = item.images| thumbnail;
+                    <td>
+                        <img [src]="thumb.url" [alt]="thumb.altText" />
+                    </td>
+                    <td>{{ item.code }}</td>
+                    <td [innerHTML]="item.name"></td>
+                    <td [innerHTML]="item.price.formattedValue"></td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <nav class="mt-auto">
+        <ul class="pagination">
+            <li class="page-item" [class.disabled]="state.pageNumber === 0">
+                <a class="page-link" (click)="state.pageNumber = state.pageNumber - 1">Previous</a>
+            </li>
+            @for (page of [].constructor(state.totalPages).fill(0); track $index) {
+            <li class="page-item" [class.active]="state.pageNumber === ($index)">
+                <a class="page-link" (click)="state.pageNumber = $index">{{ $index + 1 }}</a>
+            </li>
+            }
+            <li class="page-item" [class.disabled]="state.pageNumber === state.totalPages - 1">
+                <a class="page-link" (click)="state.pageNumber = state.pageNumber + 1">Next</a>
+            </li>
+        </ul>
+    </nav>
+</div>
